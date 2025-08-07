@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Lawyer Assistant</title>
+</head>
+<body>
+    <h1>AI Virtual Lawyer</h1>
+    <input type="file" id="fileInput" multiple />
+    <button onclick="uploadFiles()">Upload Documents</button>
+    <br/><br/>
+    <input type="text" id="question" placeholder="Ask your legal question" />
+    <button onclick="ask()">Ask</button>
+    <p id="response"></p>
+
+<script>
+async function uploadFiles() {
+    const files = document.getElementById("fileInput").files;
+    const formData = new FormData();
+    for (const file of files) {
+        formData.append("files", file);
+    }
+    const res = await fetch("http://localhost:8000/upload", {
+        method: "POST",
+        body: formData
+    });
+    const data = await res.json();
+    alert(data.status);
+}
+
+async function ask() {
+    const question = document.getElementById("question").value;
+    const res = await fetch("http://localhost:8000/ask?question=" + encodeURIComponent(question));
+    const data = await res.json();
+    document.getElementById("response").innerText = data.answer;
+}
+</script>
+</body>
+</html>
